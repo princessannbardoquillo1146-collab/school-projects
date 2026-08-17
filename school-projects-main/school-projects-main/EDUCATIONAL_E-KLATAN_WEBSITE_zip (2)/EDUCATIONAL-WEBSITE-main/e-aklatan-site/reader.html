@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader — E-Aklatan</title>
+  <meta name="description" content="Interactive reader with adjustable font size, dark mode, keyboard navigation, and swipe gestures for a comfortable reading experience." />
+  <link rel="canonical" href="https://e-aklatan.org/reader.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reader — E-Aklatan" />
+  <meta property="og:description" content="Read free children's stories with font-size and dark-mode controls." />
+  <meta property="og:image" content="assets/hero-reading.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reader — E-Aklatan" />
+  <meta name="twitter:description" content="Read free children's stories with font-size and dark-mode controls." />
+  <meta name="twitter:image" content="assets/hero-reading.jpg" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="reader-page">
+
+    <!-- Book Picker Bar -->
+    <div class="reader-toolbar" id="reader-toolbar">
+      <div class="toolbar-left">
+        <div class="reader-picker">
+          <div class="category-filters" id="book-picker"></div>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <div class="font-controls">
+          <button class="toggle-btn" data-size="sm" aria-label="Small font">A<span class="font-label-sm">a</span></button>
+          <button class="toggle-btn active" data-size="md" aria-label="Medium font">A<span class="font-label-md">a</span></button>
+          <button class="toggle-btn" data-size="lg" aria-label="Large font">A<span class="font-label-lg">a</span></button>
+        </div>
+        <button class="toggle-btn" id="dark-toggle" aria-label="Toggle dark mode"></button>
+        <button class="toggle-btn" id="fullscreen-toggle" aria-label="Toggle full screen"></button>
+      </div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div class="audio-bar" id="audio-bar" hidden>
+      <div class="audio-controls-left">
+        <button class="audio-btn audio-play" id="audio-play" aria-label="Read aloud">
+          <span class="audio-icon" id="audio-play-icon"></span>
+          <span id="audio-play-label">Read to Me</span>
+        </button>
+        <button class="audio-btn audio-stop" id="audio-stop" aria-label="Stop reading" hidden>
+          <span class="audio-icon" id="audio-stop-icon"></span>
+        </button>
+      </div>
+      <div class="audio-controls-center">
+        <span class="audio-speed-label">Speed:</span>
+        <button class="audio-speed active" data-speed="0.7">Slow</button>
+        <button class="audio-speed" data-speed="1.0">Normal</button>
+        <button class="audio-speed" data-speed="1.3">Fast</button>
+      </div>
+      <div class="audio-controls-right">
+        <span class="audio-status" id="audio-status"></span>
+      </div>
+    </div>
+
+    <!-- Book Cover Page -->
+    <div class="book-cover-page" id="book-cover-page">
+      <div class="cover-book">
+        <div class="cover-spine"></div>
+        <div class="cover-front">
+          <div class="cover-decoration-top"></div>
+          <div class="cover-emoji" id="cover-emoji"></div>
+          <h1 class="cover-title" id="cover-title"></h1>
+          <p class="cover-author" id="cover-author"></p>
+          <div class="cover-divider"></div>
+          <p class="cover-tagline" id="cover-tagline"></p>
+          <div class="cover-decoration-bottom"></div>
+          <button class="btn btn-primary cover-start-btn" id="cover-start-btn">
+            Begin Reading
+          </button>
+        </div>
+      </div>
+      <p class="cover-hint">or pick another story above</p>
+    </div>
+
+    <!-- Reading Area -->
+    <div class="reading-area" id="reading-area" hidden>
+
+      <!-- Progress bar -->
+      <div class="story-progress">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Bookmark ribbon -->
+      <div class="bookmark-ribbon" id="bookmark-ribbon">
+        <span id="bookmark-page"></span>
+      </div>
+
+      <!-- The book page -->
+      <div class="book-page" id="book-page">
+        <div class="page-inner">
+          <!-- Page flip animation container -->
+          <div class="page-content" id="page-content">
+            <div class="page-text size-md" id="page-text"></div>
+          </div>
+        </div>
+
+        <!-- Decorative page number -->
+        <div class="page-number" id="page-number"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="story-nav">
+        <button class="nav-arrow nav-prev" id="prev-btn" aria-label="Previous page">
+          <svg class="icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Previous</span>
+        </button>
+        <div class="page-indicator" id="page-indicator"></div>
+        <button class="nav-arrow nav-next" id="next-btn" aria-label="Next page">
+          <span>Next</span>
+          <svg class="icon" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <p class="reader-hint">
+        <span class="hint-key">←</span> <span class="hint-key">→</span> arrow keys &nbsp;or&nbsp; swipe to turn pages
+      </p>
+    </div>
+
+    <!-- The End page -->
+    <div class="the-end-page" id="the-end-page" hidden>
+      <div class="the-end-card">
+        <div class="the-end-ornament">~ ~ ~</div>
+        <h2>The End</h2>
+        <p class="the-end-emoji" id="the-end-emoji"></p>
+        <p class="the-end-title" id="the-end-title"></p>
+        <p class="the-end-message">We hope you enjoyed this story!</p>
+        <div class="the-end-actions">
+          <button class="btn btn-outline" id="read-again-btn">Read Again</button>
+          <a href="library.html" class="btn btn-primary" id="more-books-btn">More Books</a>
+        </div>
+        <div class="the-end-ornament">~ ~ ~</div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/reader.js"></script>
+</body>
+</html>

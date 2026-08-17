@@ -1,0 +1,7 @@
+# E-Aklatan — robots.txt
+# https://e-aklatan.org
+
+User-agent: *
+Allow: /
+
+Sitemap: https://e-aklatan.org/sitemap.xml

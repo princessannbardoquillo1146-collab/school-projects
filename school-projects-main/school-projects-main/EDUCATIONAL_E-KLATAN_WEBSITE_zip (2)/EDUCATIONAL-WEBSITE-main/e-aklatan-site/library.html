@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library — E-Aklatan</title>
+  <meta name="description" content="Browse free children's stories in the E-Aklatan library. Search and filter by category." />
+  <link rel="canonical" href="https://e-aklatan.org/library.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Library — E-Aklatan" />
+  <meta property="og:description" content="A collection of free stories for young readers." />
+  <meta property="og:image" content="assets/hero-reading.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Library — E-Aklatan" />
+  <meta name="twitter:description" content="A collection of free stories for young readers." />
+  <meta name="twitter:image" content="assets/hero-reading.jpg" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="container" style="padding-top:3rem; padding-bottom:3rem;">
+    <header class="page-header">
+      <h1>The Library</h1>
+      <p>Pick a story and start reading. All books are free and made for curious young minds.</p>
+    </header>
+
+    <div class="library-controls">
+      <div class="search-box">
+        <span id="icon-search"></span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Search books by title..."
+          aria-label="Search books"
+        />
+      </div>
+      <div class="category-filters" id="category-filters"></div>
+    </div>
+
+    <p class="empty-state" id="empty-state" hidden>No books found. Try a different search.</p>
+
+    <ul class="book-list card-grid card-grid-2 card-grid-books" id="book-list"></ul>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>
