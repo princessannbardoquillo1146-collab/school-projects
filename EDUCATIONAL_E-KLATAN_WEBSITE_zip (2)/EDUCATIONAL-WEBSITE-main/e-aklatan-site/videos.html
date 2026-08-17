@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watch & Learn — E-Aklatan</title>
+  <meta name="description" content="Watch free educational videos and story time animations for kids on E-Aklatan." />
+  <link rel="canonical" href="https://e-aklatan.org/videos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Watch & Learn — E-Aklatan" />
+  <meta property="og:description" content="Kid-friendly stories, songs, and learning videos." />
+  <meta property="og:image" content="assets/hero-reading.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Watch & Learn — E-Aklatan" />
+  <meta name="twitter:description" content="Kid-friendly stories, songs, and learning videos." />
+  <meta name="twitter:image" content="assets/hero-reading.jpg" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="container" style="padding-top:3rem; padding-bottom:3rem;">
+    <header class="page-header">
+      <h1>Watch & Learn</h1>
+      <p>
+        Story-time animations, learning songs, and read-along videos — perfect for young readers
+        who love to watch too.
+      </p>
+    </header>
+
+    <div class="category-filters" id="video-filters" style="margin-top:2rem; justify-content:center;"></div>
+
+    <ul class="card-grid card-grid-2 card-grid-books" id="video-list" style="margin-top:2.5rem;"></ul>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/videos.js"></script>
+  <script>
+    (function () {
+      var category = "All";
+      var active = null;
+
+      var filtersEl = document.getElementById("video-filters");
+      var listEl = document.getElementById("video-list");
+
+      function renderFilters() {
+        filtersEl.innerHTML = VIDEO_CATEGORIES.map(function (c) {
+          return '<button class="pill' + (c === category ? " active" : "") + '" data-cat="' + c + '">' + c + "</button>";
+        }).join("");
+        filtersEl.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            category = btn.dataset.cat;
+            active = null;
+            renderFilters();
+            renderVideos();
+          });
+        });
+      }
+
+      function renderVideos() {
+        var filtered = category === "All" ? VIDEOS : VIDEOS.filter(function (v) { return v.category === category; });
+
+        listEl.innerHTML = filtered
+          .map(function (v) {
+            var isActive = active === v.id;
+            var thumb = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+            var frameContent = isActive
+              ? '<iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0" title="' + v.title + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+              : '<button class="video-play-btn" data-id="' + v.id + '" aria-label="Play ' + v.title + '"><img src="' + thumb + '" alt="' + v.title + '" loading="lazy" /><span class="play-badge">' + ICONS.play + "</span></button>";
+
+            return (
+              "<li>" +
+              '<article class="video-card">' +
+              '<div class="video-frame">' + frameContent + "</div>" +
+              '<div class="video-body">' +
+              '<span class="book-tag">' + v.category + "</span>" +
+              "<h2>" + v.title + "</h2>" +
+              "<p>" + v.description + "</p>" +
+              "</div>" +
+              "</article>" +
+              "</li>"
+            );
+          })
+          .join("");
+
+        listEl.querySelectorAll(".video-play-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            active = btn.dataset.id;
+            renderVideos();
+          });
+        });
+      }
+
+      renderFilters();
+      renderVideos();
+    })();
+  </script>
+</body>
+</html>
